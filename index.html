@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habiba Ehab — Digital Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2A28; --paper:#EDE6D6; --case:#D6CFBB; --case-dark:#B0A78E; --screen:#F1EEDD;
+    --red:#D94E3F; --orange:#E8935B; --yellow:#E3BE49; --line:#2B2A28;
+    --pixel:'Press Start 2P', monospace; --retro:'VT323', monospace;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  
+  body{
+    background:var(--paper); 
+    color:var(--ink); 
+    font-family:var(--retro); 
+    font-size:1.25rem; 
+    line-height:1.5; 
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3,h4{font-family:var(--pixel); font-weight:400; line-height:1.5;}
+  ::-webkit-scrollbar{width:10px;} 
+  ::-webkit-scrollbar-thumb{background:var(--case-dark); border:2px solid var(--ink);}
+
+  .scanlines{
+    position:fixed; 
+    inset:0; 
+    pointer-events:none; 
+    z-index:400; 
+    background:repeating-linear-gradient(rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,.035) 3px); 
+    mix-blend-mode:multiply;
+  }
+
+  /* Floating animation */
+  @keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+  .floating {
+    animation: floatAnimation 3.5s ease-in-out infinite;
+  }
+
+  /* Main Card Window */
+  .card-container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--case);
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    position: relative;
+    z-index: 10;
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 4px solid var(--ink);
+    background: repeating-linear-gradient(90deg, var(--red) 0 8px, var(--orange) 8px 16px);
+  }
+
+  .dot {
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .window-title {
+    margin-left: 8px;
+    font-family: var(--pixel);
+    font-size: .6rem;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+  }
+
+  .card-body {
+    background: var(--screen);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Header Info */
+  .profile-header {
+    text-align: center;
+  }
+
+  .profile-header h1 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .profile-header p {
+    color: var(--red);
+    font-size: 1.15rem;
+  }
+
+  /* Links List */
+  .links-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .link-card {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--retro);
+    font-size: 1.2rem;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Card Hover / Touch Active scale effect */
+  .link-card:hover,
+  .link-card:active,
+  .link-card:focus {
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 6px 6px 0 var(--ink);
+    background: var(--yellow);
+  }
+
+  .link-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .link-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .link-label {
+    font-family: var(--pixel);
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+  }
+
+  .link-val {
+    font-size: 1.1rem;
+    color: var(--ink);
+    opacity: 0.85;
+  }
+
+  footer {
+    margin-top: 20px;
+    font-family: var(--retro);
+    font-size: 1rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<div class="card-container floating">
+  <div class="window-bar">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="window-title">CARD.SYS</span>
+  </div>
+
+  <div class="card-body">
+    <div class="profile-header">
+      <h1>HABIBA EHAB</h1>
+      <p>Operations Research · Software · Data</p>
+    </div>
+
+    <div class="links-list">
+      <!-- Phone Number -->
+      <a class="link-card" href="tel:+20000000000" tabindex="0">
+        <img class="link-icon" src="images/phone.png" alt="Phone" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%232B2A28\'><path d=\'M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.12.45 2.33.69 3.58.69a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.24 2.46.69 3.58a1 1 0 01-.21 1.12l-2.36 2.09z\'/></svg>'">
+        <div class="link-text">
+          <span class="link-label">PHONE</span>
+          <span class="link-val">+20 127 2691175</span>
+        </div>
+      </a>
+
+      <!-- Email -->
+      <a class="link-card" href="mailto:Habiba.em7@gmail.com" tabindex="0">
+        <img class="link-icon" src="images/email.png" alt="Email">
+        <div class="link-text">
+          <span class="link-label">EMAIL</span>
+          <span class="link-val">Habiba.em7@gmail.com</span>
+        </div>
+      </a>
+
+      <!-- Main Portfolio -->
+      <a class="link-card" href="https://habibaehab.github.io/Portfolio/" tabindex="0">
+        <img class="link-icon" src="images/portfolio.png" alt="Portfolio" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%232B2A28\'><path d=\'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\'/></svg>'">
+        <div class="link-text">
+          <span class="link-label">PORTFOLIO</span>
+          <span class="link-val">habibaehab.github.io/Portfolio</span>
+        </div>
+      </a>
+
+      <!-- GitHub -->
+      <a class="link-card" href="https://github.com/HabibaEhab" target="_blank" rel="noopener" tabindex="0">
+        <img class="link-icon" src="images/github.png" alt="GitHub">
+        <div class="link-text">
+          <span class="link-label">GITHUB</span>
+          <span class="link-val">github.com/HabibaEhab</span>
+        </div>
+      </a>
+
+      <!-- LinkedIn -->
+      <a class="link-card" href="https://www.linkedin.com/in/habiba-ehab-542876261/" target="_blank" rel="noopener" tabindex="0">
+        <img class="link-icon" src="images/linkedin.png" alt="LinkedIn">
+        <div class="link-text">
+          <span class="link-label">LINKEDIN</span>
+          <span class="link-val">Habiba Ehab</span>
+        </div>
+      </a>
+
+      <!-- Resume Download -->
+      <a class="link-card" href="path/to/your-resume.pdf" download tabindex="0">
+        <img class="link-icon" src="images/resume.png" alt="Resume">
+        <div class="link-text">
+          <span class="link-label">RESUME</span>
+          <span class="link-val">Download PDF</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 HABIBA EHAB</footer>
+
+</body>
+</html>
